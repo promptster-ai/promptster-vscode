@@ -358,7 +358,7 @@ test("the automerge workflow runs main's copy of the script, not the PR's", asyn
   // Actions cannot trigger on pull_request_review_thread; naming it makes
   // GitHub reject the whole workflow file. A resolved thread is re-read via
   // the approval review CodeRabbit submits once its last thread is resolved.
-  assert.doesNotMatch(wf, /^  pull_request_review_thread:/m, 'not a workflow trigger: GitHub rejects the file');
+  assert.doesNotMatch(wf, /^\s*(['"]?)pull_request_review_thread\1\s*:/m, 'not a workflow trigger: GitHub rejects the file');
   assert.match(wf, /^  pull_request_review:\n    types: \[submitted\]/m, 'an approval must re-run the decision');
   assert.match(wf, /issue_comment:/, 'must retry after an attestation is posted');
 
