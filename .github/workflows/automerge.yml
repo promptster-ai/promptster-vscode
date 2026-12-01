@@ -35,8 +35,11 @@ on:
     types: [created, edited]
   pull_request_review:
     types: [submitted]
-  pull_request_review_thread:
-    types: [resolved, unresolved]
+  # No pull_request_review_thread: Actions cannot trigger on it, and naming it
+  # makes GitHub reject this whole file (every run fails with no jobs). A
+  # resolved thread is still re-read: CodeRabbit (request_changes_workflow)
+  # submits its approval once its last thread is resolved, and that review
+  # fires pull_request_review below.
 
 # One decision at a time per PR — and never lose the run the PR can see.
 #
@@ -92,8 +95,7 @@ jobs:
        github.event.check_run.name != 'Automerge on green') ||
       (github.event_name == 'issue_comment' && github.event.issue.pull_request &&
        contains(github.event.comment.body, 'verified: verify-vscode')) ||
-      github.event_name == 'pull_request_review' ||
-      github.event_name == 'pull_request_review_thread'
+      github.event_name == 'pull_request_review'
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v6
